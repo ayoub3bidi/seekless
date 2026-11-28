@@ -64,13 +64,20 @@ function ThemeToggle({ lang }: { lang: Lang }) {
 export function Header({ lang, page }: { lang: Lang; page: Page }) {
   return (
     <nav className="relative flex min-h-[72px] flex-wrap items-center justify-between gap-3 py-3">
-      <a href={href(lang, 'home')} dir="ltr" className="flex items-center gap-2.5 text-white">
+      <a href={href(lang, 'home')} className="flex items-center gap-2.5 text-white">
         <Logo size={32} />
-        <span className="font-display text-xl font-semibold">{BRAND}</span>
+        <span dir="ltr" className="font-display text-xl font-semibold">
+          {BRAND}
+        </span>
       </a>
       <div className="flex flex-wrap items-center gap-1 text-sm">
         {page === 'home' && (
-          <a href={REPO_URL} aria-label="GitHub" title="GitHub" className={iconBtn}>
+          <a
+            href={REPO_URL}
+            aria-label={messages[lang].github}
+            title={messages[lang].github}
+            className={iconBtn}
+          >
             <Brand d={BRANDS.github} size={18} />
           </a>
         )}
@@ -107,7 +114,7 @@ export function Footer({ lang, page }: { lang: Lang; page: Page }) {
             {page === 'home' ? t.navPrivacy : t.navHome}
           </a>
           <a href={REPO_URL} className="underline hover:text-ink">
-            GitHub
+            {t.github}
           </a>
           <span>{t.footCopy}</span>
         </span>

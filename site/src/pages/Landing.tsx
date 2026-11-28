@@ -2,12 +2,50 @@ import { BRANDS, Brand, PATHS, Stroke } from '../components/icons'
 import { Footer, Header } from '../components/Layout'
 import { PlayerDemo } from '../components/PlayerDemo'
 import { CHROME_URL, FIREFOX_URL, href, messages, REPO_URL, SHORTCUT, SPONSOR_URL } from '../i18n'
-import type { Lang } from '../i18n/types'
+import type { KeyItem, Lang } from '../i18n/types'
 
 const outlineBtn =
   'flex items-center gap-2 rounded-xl border border-line font-medium text-ink hover:bg-surface'
 const card = 'flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-6'
 const section = 'mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pt-22'
+
+const kbdLight = 'border-line bg-bg text-ink'
+const kbdDark = 'border-track bg-graphite text-white'
+
+/** A keycap: printed key labels stay Latin and left-to-right in every language. */
+function Kbd({ children, dark = false }: { children: string; dark?: boolean }) {
+  return (
+    <kbd
+      dir="ltr"
+      className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-b-2 px-1.5 font-sans text-[13px] leading-none font-semibold ${dark ? kbdDark : kbdLight}`}
+    >
+      {children}
+    </kbd>
+  )
+}
+
+function KeyList({ items, dark = false }: { items: KeyItem[]; dark?: boolean }) {
+  return (
+    <ul
+      className={`flex flex-col gap-3 text-[15px] leading-normal ${dark ? 'text-[#E4E6EB]' : 'text-body'}`}
+    >
+      {items.map(({ keys, text }) => (
+        <li key={text} className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          {keys && (
+            <span className="flex flex-wrap gap-1">
+              {keys.map((k) => (
+                <Kbd key={k} dark={dark}>
+                  {k}
+                </Kbd>
+              ))}
+            </span>
+          )}
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function Landing({ lang }: { lang: Lang }) {
   const t = messages[lang]
@@ -22,7 +60,7 @@ export function Landing({ lang }: { lang: Lang }) {
           <section className="flex flex-wrap items-center gap-14 pt-14 pb-20 sm:pt-18 sm:pb-22">
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
               <h1
-                className={`font-display text-[40px] font-semibold sm:text-[56px] ${ar ? 'leading-[1.3]' : 'leading-[1.08] tracking-[-0.02em]'}`}
+                className={`font-display text-[40px] leading-[1.08] font-semibold sm:text-[56px] ${ar ? '' : 'tracking-[-0.02em]'}`}
               >
                 {t.heroTitle}
               </h1>
@@ -70,19 +108,11 @@ export function Landing({ lang }: { lang: Lang }) {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
             <div className="flex flex-col gap-4 rounded-2xl border border-hero-line bg-hero p-7 text-white">
               <h3 className="text-lg font-semibold text-amber">{t.blockedTitle}</h3>
-              <ul className="flex list-disc flex-col gap-2.5 ps-5 text-[15px] leading-normal text-[#E4E6EB]">
-                {t.blocked.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <KeyList items={t.blocked} dark />
             </div>
             <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-7">
               <h3 className="text-lg font-semibold">{t.allowedTitle}</h3>
-              <ul className="flex list-disc flex-col gap-2.5 ps-5 text-[15px] leading-normal text-body">
-                {t.allowed.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <KeyList items={t.allowed} />
             </div>
           </div>
         </section>
@@ -102,9 +132,7 @@ export function Landing({ lang }: { lang: Lang }) {
                     {before}
                     {after !== undefined && (
                       <>
-                        <kbd dir="ltr" className="font-sans font-semibold text-ink">
-                          {SHORTCUT}
-                        </kbd>
+                        <Kbd>{SHORTCUT}</Kbd>
                         {after}
                       </>
                     )}

@@ -104,6 +104,14 @@ html:lang(ar) .font-sans {
   font-family: Inter, var(--font-ar);
 }
 
+/* Arabic letters and marks are taller than Latin: give every heading room, whatever leading-* says. */
+html:lang(ar) h1 {
+  line-height: 1.5;
+}
+html:lang(ar) :is(h2, h3) {
+  line-height: 1.55;
+}
+
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
