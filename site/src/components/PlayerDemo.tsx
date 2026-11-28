@@ -1,4 +1,5 @@
-import { SHORTCUT } from '../site'
+import { dir, messages, SHORTCUT } from '../i18n'
+import type { Lang } from '../i18n/types'
 
 const PLAYED = '37%'
 
@@ -56,14 +57,17 @@ function Key({ label, i }: { label: string; i: number }) {
 }
 
 /**
- * Hero visual: a generic video player (no YouTube branding) with Seekless locked.
+ * Hero visual: a generic video player (no YouTube branding) with SeekLess locked.
  * CSS in styles.css loops three blocked seeks; without motion it shows the locked state.
+ * Players are left-to-right in every language, so the frame stays LTR; only the pill follows the page.
  */
-export function PlayerDemo() {
+export function PlayerDemo({ lang }: { lang: Lang }) {
+  const t = messages[lang]
   return (
     <div
       role="img"
-      aria-label="Demo: with Seekless locked, the right arrow key, a number key and a click on the progress bar all leave the video where it was, and a hint reads “Seeking locked”."
+      aria-label={t.demoLabel}
+      dir="ltr"
       className="relative aspect-video w-full overflow-hidden rounded-2xl border border-graphite-line bg-[linear-gradient(160deg,#252831_0%,#1A1C22_60%,#121318_100%)] text-white select-none"
     >
       {/* The "video": a lecture slide. */}
@@ -110,10 +114,15 @@ export function PlayerDemo() {
         />
       </svg>
 
-      {/* Seekless's hint pill. */}
-      <div className="demo-hint absolute inset-x-0 top-[7%] mx-auto flex w-fit items-center gap-2 rounded-full border border-amber/70 bg-black/70 px-3.5 py-1.5 text-[13px] whitespace-nowrap backdrop-blur-sm">
+      {/* SeekLess's hint pill. */}
+      <div
+        dir={dir(lang)}
+        className="demo-hint absolute inset-x-0 top-[7%] mx-auto flex w-fit items-center gap-2 rounded-full border border-amber/70 bg-black/70 px-3.5 py-1.5 text-[13px] whitespace-nowrap backdrop-blur-sm"
+      >
         <LockGlyph size={14} />
-        Seeking locked · {SHORTCUT}
+        <span>
+          {t.demoHint} · <span dir="ltr">{SHORTCUT}</span>
+        </span>
       </div>
 
       {/* Player chrome. */}

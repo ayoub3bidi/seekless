@@ -7,19 +7,29 @@ const dist = join(import.meta.dirname, '..', 'dist')
 const SITE = 'https://seekless.ayoub3bidi.me'
 
 const pages = [
-  { file: 'index.html', url: '/' },
-  { file: 'privacy.html', url: '/privacy' },
+  { file: 'index.html', lang: 'en', dir: 'ltr', url: '/' },
+  { file: 'privacy.html', lang: 'en', dir: 'ltr', url: '/privacy' },
+  { file: 'fr/index.html', lang: 'fr', dir: 'ltr', url: '/fr/' },
+  { file: 'fr/privacy.html', lang: 'fr', dir: 'ltr', url: '/fr/privacy' },
+  { file: 'ar/index.html', lang: 'ar', dir: 'rtl', url: '/ar/' },
+  { file: 'ar/privacy.html', lang: 'ar', dir: 'rtl', url: '/ar/privacy' },
 ]
 
 // Links visitors can follow. Nothing on these pages may be *loaded* from another origin.
-const ALLOWED_LINKS = ['https://github.com/ayoub3bidi']
+const ALLOWED_LINKS = ['https://github.com/ayoub3bidi', 'https://github.com/sponsors/ayoub3bidi']
 
-describe.each(pages)('$file', ({ file, url }) => {
+describe.each(pages)('$file', ({ file, lang, dir, url }) => {
   const html = readFileSync(join(dist, file), 'utf8')
 
-  it('sets lang and a canonical URL', () => {
-    expect(html).toContain('<html lang="en">')
+  it('sets lang and dir', () => {
+    expect(html).toContain(`<html lang="${lang}" dir="${dir}">`)
+  })
+
+  it('has a canonical URL and hreflang links to all three languages', () => {
     expect(html).toContain(`<link rel="canonical" href="${SITE}${url}"/>`)
+    for (const l of ['en', 'fr', 'ar', 'x-default']) {
+      expect(html).toMatch(new RegExp(`rel="alternate" hrefLang="${l}"`))
+    }
   })
 
   it('ships only the inline theme script', () => {
@@ -28,9 +38,9 @@ describe.each(pages)('$file', ({ file, url }) => {
   })
 
   it('loads nothing from other origins', () => {
-    // canonical is a reference, not a load; og:image is fetched by link previews only.
+    // canonical/alternate are references, not loads; og:image is fetched by link previews only.
     const tags = (html.match(/<(?:link|img|source)[^>]*>/g) ?? []).filter(
-      (tag) => !/rel="canonical"/.test(tag),
+      (tag) => !/rel="(canonical|alternate)"/.test(tag),
     )
     expect(tags.length).toBeGreaterThan(0)
     for (const tag of tags) expect(tag.match(/(?:href|src)="([^"]+)"/)?.[1], tag).toMatch(/^\//)
@@ -51,10 +61,13 @@ describe.each(pages)('$file', ({ file, url }) => {
   })
 })
 
-describe('privacy page', () => {
-  it('names every permission and the contact address', () => {
-    const html = readFileSync(join(dist, 'privacy.html'), 'utf8')
-    for (const perm of ['storage', 'www.youtube.com']) expect(html).toContain(perm)
-    expect(html).toContain('contact@ayoub3bidi.me')
-  })
+describe('privacy pages', () => {
+  it.each(pages.filter((p) => p.file.endsWith('privacy.html')))(
+    '$file names every permission and the contact address',
+    ({ file }) => {
+      const html = readFileSync(join(dist, file), 'utf8')
+      for (const perm of ['storage', 'www.youtube.com']) expect(html).toContain(perm)
+      expect(html).toContain('contact@ayoub3bidi.me')
+    },
+  )
 })

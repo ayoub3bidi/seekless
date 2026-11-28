@@ -6,6 +6,9 @@
 @import "@fontsource/inter/latin-600.css";
 @import "@fontsource/space-grotesk/latin-500.css";
 @import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/alexandria/arabic-400.css";
+@import "@fontsource/alexandria/arabic-500.css";
+@import "@fontsource/alexandria/arabic-600.css";
 
 /* Design tokens from the canvas (Landing + Privacy artboards): light-dark(light, dark).
    Follows the OS unless the theme toggle sets data-theme on <html>. */
@@ -56,6 +59,7 @@
 @theme inline {
   --font-sans: Inter, system-ui, sans-serif;
   --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-ar: Alexandria, Inter, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -91,10 +95,50 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Arabic: Alexandria for body and headings; Latin runs (brand, keys) fall back to the Latin fonts. */
+html:lang(ar),
+html:lang(ar) .font-display {
+  font-family: "Space Grotesk", var(--font-ar);
+}
+html:lang(ar) .font-sans {
+  font-family: Inter, var(--font-ar);
+}
+
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid #f2a93b;
   outline-offset: 2px;
+}
+
+/* Hero texture: rows of a seek-bar timeline (baseline, a tick every 8px, a tall tick every 56px)
+   in amber, fading out toward the edges. Still on purpose: nothing moves the timeline. */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f2a93b;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 40.5h56M.5 40v-14M8.5 40v-4M16.5 40v-4M24.5 40v-4M32.5 40v-4M40.5 40v-4M48.5 40v-4M28.5 40v-8'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 56px 56px repeat,
+    radial-gradient(ellipse 70% 80% at 75% 40%, #000 0%, transparent 75%);
+  mask-composite: intersect;
+  opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pattern {
+    animation: hero-glow 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.07;
+  }
+  to {
+    opacity: 0.15;
+  }
 }
 
 /* Hero player demo. Static state = locked, hint showing (also the reduced-motion view).

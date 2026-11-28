@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="site/public/favicon.svg" width="96" height="96" alt="Seekless icon: a playhead held in place by two brackets">
+  <img src="site/public/favicon.svg" width="96" height="96" alt="SeekLess icon: a playhead held in place by two brackets">
 </p>
 
-<h1 align="center">Seekless</h1>
+<h1 align="center">SeekLess</h1>
 
 <p align="center">
   Lock YouTube's seek bar and seek keys so you never lose your place. Play, pause and volume keep working.
@@ -10,11 +10,11 @@
 
 ## What it does
 
-Seekless adds a lock button to the YouTube player. While it's on, nothing can move your position in the video: no stray arrow or number key, no click on the progress bar, no timestamp link, no media key. Play/pause, volume, captions and fullscreen still work. It's made for long videos, lectures and podcasts.
+SeekLess adds a lock button to the YouTube player. While it's on, nothing can move your position in the video: no stray arrow or number key, no click on the progress bar, no timestamp link, no media key. Play/pause, volume, captions and fullscreen still work. It's made for long videos, lectures and podcasts.
 
 ## Privacy
 
-Seekless collects nothing. It stores whether the lock is on, in your own browser, and asks for one permission: `storage`. The full policy is at [seekless.ayoub3bidi.me/privacy](https://seekless.ayoub3bidi.me/privacy).
+SeekLess collects nothing. It stores whether the lock is on, in your own browser, and asks for one permission: `storage`. The full policy is at [seekless.ayoub3bidi.me/privacy](https://seekless.ayoub3bidi.me/privacy).
 
 ## Repository layout
 

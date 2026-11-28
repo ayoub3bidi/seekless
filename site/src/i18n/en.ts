@@ -1,0 +1,87 @@
+import type { Messages } from './types'
+
+const en: Messages = {
+  themeLabel: 'Toggle light and dark theme',
+  navPrivacy: 'Privacy',
+  navHome: 'Home',
+  langLabel: 'Language',
+  ctaChrome: 'Add to Chrome',
+  ctaFirefox: 'Add to Firefox',
+  meta: {
+    homeTitle: 'SeekLess – Lock YouTube seeking',
+    homeDesc:
+      'Lock YouTube’s seek bar and seek keys so you never lose your place. Play, pause and volume keep working. Free and open source.',
+    privacyTitle: 'Privacy policy – SeekLess',
+    privacyDesc:
+      'SeekLess collects nothing. It stores whether the lock is on, in your own browser.',
+  },
+  heroTitle: 'Keep your place in long videos.',
+  heroSub:
+    'SeekLess locks YouTube’s seek bar and seek keys with one click. Stray arrow keys, number keys and progress-bar clicks stop doing anything. Play, pause and volume keep working.',
+  heroMeta: 'Free · Open source (MIT) · Collects nothing',
+  demoLabel:
+    'Demo: with SeekLess locked, the right arrow key, a number key and a click on the progress bar all leave the video where it was, and a hint reads “Seeking locked”.',
+  demoHint: 'Seeking locked',
+  painsTitle: 'Sound familiar?',
+  pains: [
+    {
+      title: 'A number key jumps to 40%',
+      body: 'The player still has focus, you type a digit meant for something else, and an hour of podcast is gone.',
+    },
+    {
+      title: 'A stray click on the bar',
+      body: 'You go for the volume or the captions and clip the progress bar on the way.',
+    },
+    {
+      title: 'Small hands, curious paws',
+      body: 'A kid or a cat walks across the keyboard. The number row is right there.',
+    },
+  ],
+  scopeTitle: 'What it blocks, what it leaves alone',
+  blockedTitle: 'Blocked while locked',
+  blocked: [
+    '← → and J / L, skip back and forward',
+    '0–9, Home and End, jump to a percentage, the start or the end',
+    'Comma and period, frame steps',
+    'Shift+N and Shift+P, next and previous video',
+    'Clicks and drags on the progress bar',
+    'Timestamp links, chapters and media keys, reverted the moment they fire',
+  ],
+  allowedTitle: 'Still works',
+  allowed: [
+    'Space and K, play and pause',
+    'M and ↑ ↓, mute and volume',
+    'F and C, fullscreen and captions',
+    '< and >, playback speed',
+    'Typing in search and comments',
+    'Everything, the moment you unlock',
+  ],
+  howTitle: 'How it works',
+  steps: [
+    {
+      title: 'Add it to your browser',
+      body: 'A lock button appears in the YouTube player, next to captions and settings.',
+    },
+    {
+      title: 'Lock it',
+      body: 'Click the button or press {shortcut}. The progress bar turns amber.',
+    },
+    {
+      title: 'Watch',
+      body: 'The lock stays on across videos and tabs until you turn it off. Want to jump? Unlock first.',
+    },
+  ],
+  privTitle: 'Nothing leaves your browser',
+  privBody:
+    'SeekLess asks for one permission, storage, to remember whether the lock is on. It runs only on youtube.com. No servers, no analytics, no account.',
+  privLink: 'Read the privacy policy',
+  ossTitle: 'Free and open source',
+  ossBody:
+    'MIT licensed. Read the code, open an issue, or send a fix. YouTube changes its player from time to time; reports help keep the lock working.',
+  ossCode: 'View on GitHub',
+  ossSponsor: 'Sponsor',
+  footMade: 'Made by',
+  footCopy: '© 2026 SeekLess · Not affiliated with YouTube or Google',
+}
+
+export default en
