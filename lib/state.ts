@@ -8,4 +8,7 @@ export const shortcutItem = storage.defineItem<string>('local:shortcut', {
   fallback: 'Alt+Shift+L',
 })
 
+/** Whether the one-time tip pointing at the lock button was dismissed or acted on. */
+export const coachSeenItem = storage.defineItem<boolean>('local:coachSeen', { fallback: false })
+
 export const toggleLock = async () => lockedItem.setValue(!(await lockedItem.getValue()))

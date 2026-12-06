@@ -1,10 +1,11 @@
 import '../lib/player.css'
 import { ensureButton, updateButton } from '../lib/button'
+import { hideCoach, showCoach } from '../lib/coach'
 import { decide } from '../lib/guard'
 import { showHint } from '../lib/hint'
 import { classifyKey } from '../lib/keys'
 import { q, SELECTORS } from '../lib/selectors'
-import { lockedItem, shortcutItem, toggleLock } from '../lib/state'
+import { coachSeenItem, lockedItem, shortcutItem, toggleLock } from '../lib/state'
 
 const SEEK_CONTROLS = [SELECTORS.progressBar, SELECTORS.next, SELECTORS.prev].join(',')
 const POINTER_EVENTS = ['pointerdown', 'mousedown', 'click', 'touchstart']
@@ -36,6 +37,21 @@ export default defineContentScript({
     shortcutItem.getValue().then(setShortcut)
     lockedItem.watch(setLocked)
     shortcutItem.watch(setShortcut)
+
+    // First-run tip on the lock button. Seen until storage says otherwise, so it never flashes.
+    let coachSeen = true
+    const dismissCoach = () => void coachSeenItem.setValue(true)
+    const coach = () => (coachSeen ? hideCoach() : showCoach(shortcut, dismissCoach))
+    const setCoachSeen = (v: boolean) => {
+      coachSeen = v
+      coach()
+    }
+    coachSeenItem.getValue().then(setCoachSeen)
+    coachSeenItem.watch(setCoachSeen) // "Got it" in one tab hides it in all of them
+    // Locking either way (button or shortcut) shows the tip did its job.
+    lockedItem.watch(() => {
+      if (!coachSeen) dismissCoach()
+    })
 
     const hint = () => showHint(shortcut)
     const block = (e: Event) => {
@@ -123,6 +139,7 @@ export default defineContentScript({
     const ensure = () => {
       const button = ensureButton(() => void toggleLock())
       apply()
+      if (button) coach()
       return ensureGuard() && button
     }
     window.addEventListener('yt-navigate-finish', () => {

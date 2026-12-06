@@ -15,15 +15,15 @@ export const HINT_GLYPH = glyph('14 15 36 34', '100%')
 /** 24 px like YouTube's own control icons: its player CSS pads every control svg around that size. */
 const BUTTON_GLYPH = glyph('15 15 34 34', '24')
 
-const ID = 'seekless-btn'
+export const BUTTON_ID = 'seekless-btn'
 
 /** Adds the lock button to the player controls once. False while the controls don't exist yet. */
 export function ensureButton(onToggle: () => void): boolean {
-  if (document.getElementById(ID)) return true
+  if (document.getElementById(BUTTON_ID)) return true
   const controls = q('rightControls')
   if (!controls) return false
   const button = document.createElement('button')
-  button.id = ID
+  button.id = BUTTON_ID
   button.className = 'ytp-button'
   button.append(BUTTON_GLYPH())
   button.addEventListener('click', (e) => {
@@ -35,7 +35,7 @@ export function ensureButton(onToggle: () => void): boolean {
 }
 
 export function updateButton(locked: boolean, shortcut: string) {
-  const button = document.getElementById(ID)
+  const button = document.getElementById(BUTTON_ID)
   if (!button) return
   const label = locked ? 'Unlock seeking' : 'Lock seeking'
   button.setAttribute('aria-pressed', String(locked))
