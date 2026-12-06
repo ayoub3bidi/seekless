@@ -248,3 +248,180 @@ summary:focus-visible {
     transform: scale(1.8);
   }
 }
+
+/* Welcome player demo. Static state = locked, the button pointed out, hint showing (also the
+   reduced-motion view). With motion, one 9 s loop: the pointer goes to the lock button and
+   clicks it (30 %), the button and the bar turn amber, then → is pressed and refused (≈60 %). */
+.wel-btn {
+  color: #f2a93b;
+  background-color: rgb(242 169 59 / 0.15);
+  box-shadow: 0 0 0 1px rgb(242 169 59 / 0.6);
+}
+.wel-key,
+.wel-cursor {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wel-btn {
+    animation: wel-btn 9s ease-out infinite both;
+  }
+  .wel-fill {
+    animation: wel-fill 9s ease-out infinite both;
+  }
+  .wel-knob {
+    animation: wel-knob 9s ease-out infinite both;
+  }
+  .wel-ring {
+    animation: wel-ring 9s ease-out infinite both;
+  }
+  .wel-cursor {
+    animation: wel-cursor 9s ease-in-out infinite both;
+  }
+  .wel-cursor .demo-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wel-ripple 9s ease-out infinite both;
+  }
+  .wel-key {
+    animation: demo-beat 9s ease-out 4.5s infinite both;
+  }
+  .wel-hint {
+    animation: wel-hint 9s ease-out infinite both;
+  }
+}
+
+@keyframes wel-btn {
+  0%,
+  29%,
+  94%,
+  100% {
+    color: #fff;
+    background-color: rgb(242 169 59 / 0);
+    box-shadow: 0 0 0 1px rgb(242 169 59 / 0);
+  }
+  32%,
+  88% {
+    color: #f2a93b;
+    background-color: rgb(242 169 59 / 0.15);
+    box-shadow: 0 0 0 1px rgb(242 169 59 / 0.6);
+  }
+}
+
+@keyframes wel-fill {
+  0%,
+  29%,
+  94%,
+  100% {
+    background-color: #fff;
+  }
+  32%,
+  88% {
+    background-color: #f2a93b;
+  }
+}
+
+/* Turns amber with the bar, then twitches toward the → jump and snaps back. */
+@keyframes wel-knob {
+  0%,
+  29%,
+  94%,
+  100% {
+    background-color: #fff;
+    transform: none;
+  }
+  32%,
+  57%,
+  64%,
+  88% {
+    background-color: #f2a93b;
+    transform: none;
+  }
+  59% {
+    transform: translateX(5px);
+  }
+  61.5% {
+    transform: translateX(-2px);
+  }
+}
+
+/* Two pulses while the button is still unlocked. */
+@keyframes wel-ring {
+  0%,
+  14% {
+    opacity: 0.9;
+    transform: none;
+  }
+  7%,
+  21% {
+    opacity: 0.15;
+    transform: scale(1.15);
+  }
+  27%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* From the middle of the video to the button, a press, then gone. */
+@keyframes wel-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(-150px, -90px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(-150px, -90px);
+  }
+  24% {
+    transform: none;
+  }
+  28% {
+    transform: scale(0.85);
+  }
+  31%,
+  38% {
+    opacity: 1;
+    transform: none;
+  }
+  44%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes wel-ripple {
+  0%,
+  27% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes wel-hint {
+  0%,
+  58% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  62%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

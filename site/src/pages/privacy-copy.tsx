@@ -39,10 +39,10 @@ const B = ({ children }: { children: ReactNode }) => (
 export const privacyCopy: Record<Lang, PrivacyCopy> = {
   en: {
     title: 'Privacy policy',
-    updated: 'Last updated: 28 November 2026',
+    updated: 'Last updated: 6 December 2026',
     shortTitle: 'The short version',
     short:
-      'SeekLess collects no personal data. It keeps two settings in your browser, makes no network requests and sends nothing to the developer or to anyone else.',
+      'SeekLess collects no personal data. It keeps three settings in your browser and sends nothing to the developer or to anyone else. The only page it ever opens is this website’s welcome page, once, right after you install it.',
     sections: [
       {
         title: 'Who this policy covers',
@@ -60,7 +60,8 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
         body: (
           <>
             <p>
-              SeekLess stores two values in your browser’s local extension storage, on your device:
+              SeekLess stores three values in your browser’s local extension storage, on your
+              device:
             </p>
             <List>
               <li>
@@ -69,6 +70,10 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
               <li>
                 <B>Shortcut label</B>: the keyboard shortcut you use for the lock (Alt+Shift+L by
                 default), shown in the lock button’s tooltip.
+              </li>
+              <li>
+                <B>First-run tip</B>: whether you have already seen the one-time tip that points out
+                the lock button.
               </li>
             </List>
             <p>
@@ -108,12 +113,20 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
       {
         title: 'What leaves your device',
         body: (
-          <p>
-            Nothing. SeekLess has no servers and makes no network requests. It contains no
-            analytics, advertising, crash reporting or third-party code, and it never loads code
-            from the internet: everything it runs ships inside the extension and is published in its
-            source code.
-          </p>
+          <>
+            <p>
+              Nothing. SeekLess has no servers and makes no network requests. It contains no
+              analytics, advertising, crash reporting or third-party code, and it never loads code
+              from the internet: everything it runs ships inside the extension and is published in
+              its source code.
+            </p>
+            <p>
+              Once, right after you install it, SeekLess opens this website’s welcome page in a new
+              tab, to show you where the lock button is. Your browser loads that page like any page
+              you open yourself, as described under “This website”; the extension adds nothing to
+              it.
+            </p>
+          </>
         ),
       },
       {
@@ -175,9 +188,9 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
         body: (
           <>
             <p>
-              The lock state and shortcut label stay in your browser until you change them or remove
-              SeekLess. Removing the extension deletes them. The developer keeps no copy, so there
-              is nothing else to delete.
+              The lock state, shortcut label and first-run tip stay in your browser until you change
+              them or remove SeekLess. Removing the extension deletes them. The developer keeps no
+              copy, so there is nothing else to delete.
             </p>
             <p>To clear this website’s theme choice, clear the site’s data in your browser.</p>
           </>
@@ -238,10 +251,10 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
 
   fr: {
     title: 'Politique de confidentialité',
-    updated: `Dernière mise à jour${nb}: 28 novembre 2026`,
+    updated: `Dernière mise à jour${nb}: 6 décembre 2026`,
     shortTitle: 'En bref',
     short:
-      'SeekLess ne collecte aucune donnée personnelle. Il conserve deux réglages dans votre navigateur, n’effectue aucune requête réseau et n’envoie rien, ni au développeur ni à personne d’autre.',
+      'SeekLess ne collecte aucune donnée personnelle. Il conserve trois réglages dans votre navigateur et n’envoie rien, ni au développeur ni à personne d’autre. La seule page qu’il ouvre est la page d’accueil de ce site, une fois, juste après son installation.',
     sections: [
       {
         title: 'Champ d’application',
@@ -259,7 +272,7 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
         body: (
           <>
             <p>
-              SeekLess enregistre deux valeurs dans le stockage local d’extension de votre
+              SeekLess enregistre trois valeurs dans le stockage local d’extension de votre
               navigateur, sur votre appareil{nb}:
             </p>
             <List>
@@ -271,6 +284,11 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
                 <B>Le libellé du raccourci</B>
                 {nb}: le raccourci clavier que vous utilisez pour le verrou (Alt+Maj+L par défaut),
                 affiché dans l’infobulle du bouton.
+              </li>
+              <li>
+                <B>L’astuce de démarrage</B>
+                {nb}: si vous avez déjà vu l’astuce, affichée une seule fois, qui vous montre le
+                bouton cadenas.
               </li>
             </List>
             <p>
@@ -311,12 +329,20 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
       {
         title: 'Ce qui quitte votre appareil',
         body: (
-          <p>
-            Rien. SeekLess n’a pas de serveur et n’effectue aucune requête réseau. Il ne contient ni
-            statistiques, ni publicité, ni rapports de plantage, ni code tiers, et ne charge jamais
-            de code depuis Internet{nb}: tout ce qu’il exécute est livré dans l’extension et publié
-            dans son code source.
-          </p>
+          <>
+            <p>
+              Rien. SeekLess n’a pas de serveur et n’effectue aucune requête réseau. Il ne contient
+              ni statistiques, ni publicité, ni rapports de plantage, ni code tiers, et ne charge
+              jamais de code depuis Internet{nb}: tout ce qu’il exécute est livré dans l’extension
+              et publié dans son code source.
+            </p>
+            <p>
+              Une seule fois, juste après l’installation, SeekLess ouvre la page d’accueil de ce
+              site dans un nouvel onglet, pour vous montrer où se trouve le bouton cadenas. Votre
+              navigateur charge cette page comme n’importe quelle page que vous ouvrez vous-même,
+              comme décrit dans «{nb}Ce site{nb}»{nb}; l’extension n’y ajoute rien.
+            </p>
+          </>
         ),
       },
       {
@@ -383,9 +409,10 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
         body: (
           <>
             <p>
-              L’état du verrou et le libellé du raccourci restent dans votre navigateur jusqu’à ce
-              que vous les changiez ou que vous retiriez SeekLess. Retirer l’extension les supprime.
-              Le développeur n’en garde aucune copie{nb}: il n’y a rien d’autre à supprimer.
+              L’état du verrou, le libellé du raccourci et l’astuce de démarrage restent dans votre
+              navigateur jusqu’à ce que vous les changiez ou que vous retiriez SeekLess. Retirer
+              l’extension les supprime. Le développeur n’en garde aucune copie{nb}: il n’y a rien
+              d’autre à supprimer.
             </p>
             <p>
               Pour effacer le choix de thème de ce site, supprimez les données du site dans votre
@@ -453,10 +480,10 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
   // identifiers (permission, host, email) keep their Latin form, in LTR code/links.
   ar: {
     title: 'سياسة الخصوصية',
-    updated: 'آخر تحديث: 28 نوفمبر 2026',
+    updated: 'آخر تحديث: 6 ديسمبر 2026',
     shortTitle: 'باختصار',
     short:
-      'لا تجمع الإضافة أي بيانات شخصية. تحتفظ بإعدادين داخل متصفحك، ولا ترسل أي طلب عبر الشبكة، ولا ترسل شيئًا إلى المطوّر ولا إلى أي جهة أخرى.',
+      'لا تجمع الإضافة أي بيانات شخصية. تحتفظ بثلاثة إعدادات داخل متصفحك، ولا ترسل شيئًا إلى المطوّر ولا إلى أي جهة أخرى. والصفحة الوحيدة التي تفتحها هي صفحة الترحيب في هذا الموقع، مرة واحدة، بعد تثبيتها مباشرة.',
     sections: [
       {
         title: 'نطاق هذه السياسة',
@@ -471,7 +498,7 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
         title: 'ما الذي تحفظه الإضافة',
         body: (
           <>
-            <p>تحفظ الإضافة قيمتين في مساحة تخزين الإضافات المحلية في متصفحك، على جهازك:</p>
+            <p>تحفظ الإضافة ثلاث قيم في مساحة تخزين الإضافات المحلية في متصفحك، على جهازك:</p>
             <List>
               <li>
                 <B>حالة القفل</B>: هل التنقّل مقفل أم لا.
@@ -480,10 +507,13 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
                 <B>اسم الاختصار</B>: اختصار لوحة المفاتيح الذي تستخدمه للقفل، ويظهر في تلميح زر
                 القفل.
               </li>
+              <li>
+                <B>تلميح البداية</B>: هل رأيت من قبل التلميح الذي يظهر مرة واحدة ليدلّك على زر القفل.
+              </li>
             </List>
             <p>
-              لا تُزامَن هاتان القيمتان مع أجهزتك الأخرى، ولا تُرسلان إلى أي مكان، ولا تتضمّنان أي شيء
-              عنك أو عن حسابك أو عمّا تشاهده.
+              لا تُزامَن هذه القيم مع أجهزتك الأخرى، ولا تُرسل إلى أي مكان، ولا تتضمّن أي شيء عنك أو عن
+              حسابك أو عمّا تشاهده.
             </p>
           </>
         ),
@@ -514,11 +544,18 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
       {
         title: 'ما الذي يغادر جهازك',
         body: (
-          <p>
-            لا شيء. ليس للإضافة أي خوادم، ولا ترسل أي طلب عبر الشبكة. لا تتضمّن إحصائيات ولا إعلانات
-            ولا تقارير أعطال ولا شيفرة من أطراف أخرى، ولا تحمّل أي شيفرة من الإنترنت: كل ما تشغّله
-            موجود داخلها ومنشور في شيفرتها المصدرية.
-          </p>
+          <>
+            <p>
+              لا شيء. ليس للإضافة أي خوادم، ولا ترسل أي طلب عبر الشبكة. لا تتضمّن إحصائيات ولا
+              إعلانات ولا تقارير أعطال ولا شيفرة من أطراف أخرى، ولا تحمّل أي شيفرة من الإنترنت: كل ما
+              تشغّله موجود داخلها ومنشور في شيفرتها المصدرية.
+            </p>
+            <p>
+              مرة واحدة فقط، بعد التثبيت مباشرة، تفتح الإضافة صفحة الترحيب في هذا الموقع في تبويب
+              جديد لتريك مكان زر القفل. يحمّل متصفحك هذه الصفحة كأي صفحة تفتحها بنفسك، كما هو موضّح في
+              قسم «هذا الموقع»، ولا تضيف الإضافة إليها شيئًا.
+            </p>
+          </>
         ),
       },
       {
@@ -579,8 +616,8 @@ export const privacyCopy: Record<Lang, PrivacyCopy> = {
         body: (
           <>
             <p>
-              تبقى حالة القفل واسم الاختصار في متصفحك حتى تغيّرهما أو تزيل الإضافة. وإزالة الإضافة
-              تحذفهما. لا يحتفظ المطوّر بأي نسخة، فلا يوجد شيء آخر يُحذف.
+              تبقى حالة القفل واسم الاختصار وتلميح البداية في متصفحك حتى تغيّرها أو تزيل الإضافة.
+              وإزالة الإضافة تحذفها. لا يحتفظ المطوّر بأي نسخة، فلا يوجد شيء آخر يُحذف.
             </p>
             <p>لمسح اختيار الوضع في هذا الموقع، احذف بيانات الموقع من إعدادات متصفحك.</p>
           </>

@@ -22,8 +22,8 @@ export function dir(lang: Lang) {
   return lang === 'ar' ? 'rtl' : 'ltr'
 }
 
-/** Root-relative path of a page: /, /fr/, /ar/, /privacy, /fr/privacy, /ar/privacy */
+/** Root-relative path of a page: /, /fr/, /privacy, /fr/privacy, /welcome, /ar/welcome… */
 export function href(lang: Lang, page: Page) {
   const prefix = lang === 'en' ? '' : `/${lang}`
-  return page === 'home' ? `${prefix}/` : `${prefix}/privacy`
+  return page === 'home' ? `${prefix}/` : `${prefix}/${page}`
 }

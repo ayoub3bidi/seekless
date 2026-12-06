@@ -15,6 +15,9 @@ const en: Messages = {
     privacyTitle: 'Privacy policy – SeekLess',
     privacyDesc:
       'SeekLess collects nothing. It stores whether the lock is on, in your own browser.',
+    welcomeTitle: 'Welcome to SeekLess',
+    welcomeDesc:
+      'SeekLess is installed. Find the lock button in the YouTube player, next to captions and settings.',
   },
   heroTitle: 'Keep your place in long videos.',
   heroSub:
@@ -83,6 +86,14 @@ const en: Messages = {
   ossSponsor: 'Sponsor',
   footMade: 'Made by',
   footCopy: '© 2026 SeekLess · Not affiliated with YouTube or Google',
+  welcome: {
+    title: 'SeekLess is ready.',
+    sub: 'Open any YouTube video. Your lock button sits in the player, next to captions and settings.',
+    demoLabel:
+      'Demo: the lock button sits in the player controls, next to captions and settings. One click locks it: the button and the progress bar turn amber, and the right arrow key no longer moves the video.',
+    buttonTag: 'Your lock button',
+    cta: 'Open YouTube',
+  },
 }
 
 export default en

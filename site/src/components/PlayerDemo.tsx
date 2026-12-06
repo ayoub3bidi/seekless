@@ -21,7 +21,7 @@ function Icon({ d, fill = false }: { d: string; fill?: boolean }) {
   )
 }
 
-/** The lock button's glyph: the icon without its tile. */
+/** The lock button's glyph: the icon without its tile, drawn in currentColor. */
 function LockGlyph({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="14 15 36 34" aria-hidden="true">
@@ -30,26 +30,57 @@ function LockGlyph({ size }: { size: number }) {
         y1="32"
         x2="42"
         y2="32"
-        stroke="#F2A93B"
+        stroke="currentColor"
         strokeWidth="4"
         strokeLinecap="round"
       />
-      <circle cx="32" cy="32" r="6.5" fill="#F2A93B" />
+      <circle cx="32" cy="32" r="6.5" fill="currentColor" />
       <path
         d="M23 21 h-3 v22 h3 M41 21 h3 v22 h-3"
         fill="none"
-        stroke="#F2A93B"
+        stroke="currentColor"
         strokeWidth="3.5"
       />
     </svg>
   )
 }
 
-function Key({ label, i }: { label: string; i: number }) {
+/** Mouse pointer with a click ripple around its tip. */
+function Cursor({ className, style }: { className: string; style: React.CSSProperties }) {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      aria-hidden="true"
+      style={style}
+      className={`${className} absolute overflow-visible`}
+    >
+      <circle
+        className="demo-ripple"
+        cx="4"
+        cy="4"
+        r="12"
+        fill="none"
+        stroke="#F2A93B"
+        strokeWidth="2"
+      />
+      <path
+        d="M4 4 L4 22 L9 17.5 L12.5 25 L15.5 23.6 L12 16.4 L18.5 16 Z"
+        fill="#FFF"
+        stroke="#14161C"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function Key({ label, i, scene = 'demo' }: { label: string; i: number; scene?: 'demo' | 'wel' }) {
   return (
     <span
       style={{ '--i': i } as React.CSSProperties}
-      className="demo-key absolute inset-0 flex items-center justify-center rounded-[10px] bg-[#ECEDEF] font-display text-[22px] font-semibold text-ink-tile shadow-[0_4px_0_#A3A7B2]"
+      className={`${scene}-key absolute inset-0 flex items-center justify-center rounded-[10px] bg-[#ECEDEF] font-display text-[22px] font-semibold text-ink-tile shadow-[0_4px_0_#A3A7B2]`}
     >
       {label}
     </span>
@@ -57,16 +88,25 @@ function Key({ label, i }: { label: string; i: number }) {
 }
 
 /**
- * Hero visual: a generic video player (no YouTube branding) with SeekLess locked.
- * CSS in styles.css loops three blocked seeks; without motion it shows the locked state.
- * Players are left-to-right in every language, so the frame stays LTR; only the pill follows the page.
+ * A generic video player (no YouTube branding) with SeekLess in it. Two scenes, looped in styles.css:
+ * - hero: locked, three blocked seeks (→, 5, a click on the bar);
+ * - welcome: the button is pointed out, clicked, turns amber, then → is blocked.
+ * Without motion both show the locked state.
+ * Players are left-to-right in every language, so the frame stays LTR; only text follows the page.
  */
-export function PlayerDemo({ lang }: { lang: Lang }) {
+export function PlayerDemo({
+  lang,
+  variant = 'hero',
+}: {
+  lang: Lang
+  variant?: 'hero' | 'welcome'
+}) {
   const t = messages[lang]
+  const welcome = variant === 'welcome'
   return (
     <div
       role="img"
-      aria-label={t.demoLabel}
+      aria-label={welcome ? t.welcome.demoLabel : t.demoLabel}
       dir="ltr"
       className="relative aspect-video w-full overflow-hidden rounded-2xl border border-graphite-line bg-[linear-gradient(160deg,#252831_0%,#1A1C22_60%,#121318_100%)] text-white select-none"
     >
@@ -83,43 +123,32 @@ export function PlayerDemo({ lang }: { lang: Lang }) {
         </span>
       </div>
 
-      {/* What the viewer tries: two keys, then a click on the bar. */}
+      {/* What the viewer tries: hero, two keys then a click on the bar; welcome, one key. */}
       <div className="absolute top-[30%] right-[13%] size-12 sm:size-14">
-        <Key label="→" i={0} />
-        <Key label="5" i={1} />
+        {welcome ? (
+          <Key label="→" i={0} scene="wel" />
+        ) : (
+          <>
+            <Key label="→" i={0} />
+            <Key label="5" i={1} />
+          </>
+        )}
       </div>
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 28 28"
-        aria-hidden="true"
-        style={{ '--i': 2, left: '72%' } as React.CSSProperties}
-        className="demo-cursor absolute bottom-[38px] overflow-visible"
-      >
-        <circle
-          className="demo-ripple"
-          cx="4"
-          cy="4"
-          r="12"
-          fill="none"
-          stroke="#F2A93B"
-          strokeWidth="2"
+      {!welcome && (
+        <Cursor
+          className="demo-cursor bottom-[38px]"
+          style={{ '--i': 2, left: '72%' } as React.CSSProperties}
         />
-        <path
-          d="M4 4 L4 22 L9 17.5 L12.5 25 L15.5 23.6 L12 16.4 L18.5 16 Z"
-          fill="#FFF"
-          stroke="#14161C"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-      </svg>
+      )}
 
       {/* SeekLess's hint pill. */}
       <div
         dir={dir(lang)}
-        className="demo-hint absolute inset-x-0 top-[7%] mx-auto flex w-fit items-center gap-2 rounded-full border border-amber/70 bg-black/70 px-3.5 py-1.5 text-[13px] whitespace-nowrap backdrop-blur-sm"
+        className={`${welcome ? 'wel-hint' : 'demo-hint'} absolute inset-x-0 top-[7%] mx-auto flex w-fit items-center gap-2 rounded-full border border-amber/70 bg-black/70 px-3.5 py-1.5 text-[13px] whitespace-nowrap backdrop-blur-sm`}
       >
-        <LockGlyph size={14} />
+        <span className="text-amber">
+          <LockGlyph size={14} />
+        </span>
         <span>
           {t.demoHint} · <span dir="ltr">{SHORTCUT}</span>
         </span>
@@ -128,9 +157,12 @@ export function PlayerDemo({ lang }: { lang: Lang }) {
       {/* Player chrome. */}
       <div className="absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-t from-black/70 to-transparent" />
       <div className="absolute inset-x-3 bottom-[44px] h-1 rounded-full bg-white/25">
-        <div className="h-full rounded-full bg-amber" style={{ width: PLAYED }} />
+        <div
+          className={`${welcome ? 'wel-fill' : ''} h-full rounded-full bg-amber`}
+          style={{ width: PLAYED }}
+        />
         <span
-          className="demo-knob absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber"
+          className={`${welcome ? 'wel-knob' : 'demo-knob'} absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber`}
           style={{ left: PLAYED }}
         />
       </div>
@@ -139,9 +171,26 @@ export function PlayerDemo({ lang }: { lang: Lang }) {
         <Icon d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7" />
         <span className="text-[13px] whitespace-nowrap tabular-nums">24:16 / 1:05:40</span>
         <span className="flex-1" />
-        <span className="flex h-8 items-center rounded-md bg-amber/15 px-1.5 ring-1 ring-amber/60">
-          <LockGlyph size={20} />
-        </span>
+        {welcome ? (
+          <span className="relative flex">
+            {/* Points the button out: a tag above it and a pulsing ring around it. */}
+            <span
+              dir={dir(lang)}
+              className="wel-tag absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-md bg-amber px-2 py-1 text-xs font-semibold whitespace-nowrap text-ink-tile after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-[5px] after:border-transparent after:border-t-amber"
+            >
+              {t.welcome.buttonTag}
+            </span>
+            <span className="wel-ring absolute -inset-1 rounded-lg ring-2 ring-amber" />
+            <span className="wel-btn flex h-8 items-center rounded-md px-1.5">
+              <LockGlyph size={20} />
+            </span>
+            <Cursor className="wel-cursor top-1/2 left-1/2" style={{}} />
+          </span>
+        ) : (
+          <span className="flex h-8 items-center rounded-md bg-amber/15 px-1.5 text-amber ring-1 ring-amber/60">
+            <LockGlyph size={20} />
+          </span>
+        )}
         <span className="max-[380px]:hidden">
           <Icon d="M3 6h18v12H3zM10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3" />
         </span>

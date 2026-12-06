@@ -15,6 +15,9 @@ const fr: Messages = {
     homeDesc: `Verrouillez la barre de progression et les touches de navigation de YouTube pour ne plus perdre le fil. Lecture, pause et volume restent actifs. Gratuit et open source.`,
     privacyTitle: 'Politique de confidentialité – SeekLess',
     privacyDesc: `SeekLess ne collecte rien. Il retient seulement si le verrou est activé, dans votre propre navigateur.`,
+    welcomeTitle: 'Bienvenue sur SeekLess',
+    welcomeDesc:
+      'SeekLess est installé. Trouvez le bouton cadenas dans le lecteur YouTube, à côté des sous-titres et des paramètres.',
   },
   heroTitle: 'Ne perdez plus le fil des longues vidéos.',
   heroSub: `SeekLess verrouille la barre de progression et les touches de navigation de YouTube en un clic. Flèches, chiffres et clics égarés sur la barre ne font plus rien. Lecture, pause et volume restent actifs.`,
@@ -81,6 +84,13 @@ const fr: Messages = {
   ossSponsor: 'Soutenir',
   footMade: 'Créé par',
   footCopy: '© 2026 SeekLess · Non affilié à YouTube ni à Google',
+  welcome: {
+    title: 'SeekLess est prêt.',
+    sub: 'Ouvrez n’importe quelle vidéo YouTube. Votre bouton cadenas se trouve dans le lecteur, à côté des sous-titres et des paramètres.',
+    demoLabel: `Démo${nb}: le bouton cadenas se trouve dans les commandes du lecteur, à côté des sous-titres et des paramètres. Un clic le verrouille${nb}: le bouton et la barre de progression passent à l’ambre, et la flèche droite ne déplace plus la vidéo.`,
+    buttonTag: 'Votre bouton cadenas',
+    cta: 'Ouvrir YouTube',
+  },
 }
 
 export default fr

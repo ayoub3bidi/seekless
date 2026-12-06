@@ -1,28 +1,14 @@
 import { BRANDS, Brand, PATHS, Stroke } from '../components/icons'
 import { Footer, Header } from '../components/Layout'
 import { PlayerDemo } from '../components/PlayerDemo'
-import { CHROME_URL, FIREFOX_URL, href, messages, REPO_URL, SHORTCUT, SPONSOR_URL } from '../i18n'
+import { Kbd, Steps } from '../components/Steps'
+import { CHROME_URL, FIREFOX_URL, href, messages, REPO_URL, SPONSOR_URL } from '../i18n'
 import type { KeyItem, Lang } from '../i18n/types'
 
 const outlineBtn =
   'flex items-center gap-2 rounded-xl border border-line font-medium text-ink hover:bg-surface'
 const card = 'flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-6'
 const section = 'mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pt-22'
-
-const kbdLight = 'border-line bg-bg text-ink'
-const kbdDark = 'border-track bg-graphite text-white'
-
-/** A keycap: printed key labels stay Latin and left-to-right in every language. */
-function Kbd({ children, dark = false }: { children: string; dark?: boolean }) {
-  return (
-    <kbd
-      dir="ltr"
-      className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-b-2 px-1.5 font-sans text-[13px] leading-none font-semibold ${dark ? kbdDark : kbdLight}`}
-    >
-      {children}
-    </kbd>
-  )
-}
 
 function KeyList({ items, dark = false }: { items: KeyItem[]; dark?: boolean }) {
   return (
@@ -119,28 +105,10 @@ export function Landing({ lang }: { lang: Lang }) {
 
         <section id="how" className={section}>
           <h2 className={h2}>{t.howTitle}</h2>
-          <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
-            {t.steps.map((s, i) => {
-              const [before, after] = s.body.split('{shortcut}')
-              return (
-                <li key={s.title} className={`${card} gap-3`}>
-                  <span className="flex size-9 items-center justify-center rounded-full bg-step font-semibold text-step-text">
-                    {i + 1}
-                  </span>
-                  <h3 className="text-lg font-semibold">{s.title}</h3>
-                  <p className="text-[15px] leading-[1.6] text-muted">
-                    {before}
-                    {after !== undefined && (
-                      <>
-                        <Kbd>{SHORTCUT}</Kbd>
-                        {after}
-                      </>
-                    )}
-                  </p>
-                </li>
-              )
-            })}
-          </ol>
+          <Steps
+            steps={t.steps}
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4"
+          />
         </section>
 
         <section className="mx-auto max-w-[1120px] px-6 pt-22">

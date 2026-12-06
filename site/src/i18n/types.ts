@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'fr' | 'ar'
-export type Page = 'home' | 'privacy'
+export type Page = 'home' | 'privacy' | 'welcome'
 
 export const langs: Lang[] = ['en', 'fr', 'ar']
 
@@ -16,7 +16,14 @@ export type Messages = {
   github: string
   ctaChrome: string
   ctaFirefox: string
-  meta: { homeTitle: string; homeDesc: string; privacyTitle: string; privacyDesc: string }
+  meta: {
+    homeTitle: string
+    homeDesc: string
+    privacyTitle: string
+    privacyDesc: string
+    welcomeTitle: string
+    welcomeDesc: string
+  }
   heroTitle: string
   heroSub: string
   heroMeta: string
@@ -42,4 +49,14 @@ export type Messages = {
   ossSponsor: string
   footMade: string
   footCopy: string
+  /** The page the extension opens once, right after it's installed. */
+  welcome: {
+    title: string
+    sub: string
+    /** Screen-reader description of the welcome animation. */
+    demoLabel: string
+    /** Tag that points at the lock button in the animation. */
+    buttonTag: string
+    cta: string
+  }
 }

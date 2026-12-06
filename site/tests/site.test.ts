@@ -13,6 +13,9 @@ const pages = [
   { file: 'fr/privacy.html', lang: 'fr', dir: 'ltr', url: '/fr/privacy' },
   { file: 'ar/index.html', lang: 'ar', dir: 'rtl', url: '/ar/' },
   { file: 'ar/privacy.html', lang: 'ar', dir: 'rtl', url: '/ar/privacy' },
+  { file: 'welcome.html', lang: 'en', dir: 'ltr', url: '/welcome' },
+  { file: 'fr/welcome.html', lang: 'fr', dir: 'ltr', url: '/fr/welcome' },
+  { file: 'ar/welcome.html', lang: 'ar', dir: 'rtl', url: '/ar/welcome' },
 ]
 
 // Links visitors can follow. Nothing on these pages may be *loaded* from another origin.
@@ -20,6 +23,7 @@ const ALLOWED_LINKS = [
   'https://github.com/ayoub3bidi',
   'https://github.com/sponsors/ayoub3bidi',
   'https://www.cloudflare.com/privacypolicy/',
+  'https://www.youtube.com/',
 ]
 
 describe.each(pages)('$file', ({ file, lang, dir, url }) => {
@@ -71,6 +75,12 @@ describe.each(pages)('$file', ({ file, lang, dir, url }) => {
   it('has no unfilled placeholders', () => {
     expect(html).not.toMatch(/\[(DATE|YOUR EMAIL)\]/)
   })
+
+  it('keeps only the welcome page out of search', () => {
+    expect(html.includes('<meta name="robots" content="noindex"/>')).toBe(
+      file.endsWith('welcome.html'),
+    )
+  })
 })
 
 describe('privacy pages', () => {
@@ -80,6 +90,8 @@ describe('privacy pages', () => {
       const html = readFileSync(join(dist, file), 'utf8')
       for (const perm of ['storage', 'www.youtube.com']) expect(html).toContain(perm)
       expect(html).toContain('contact@ayoub3bidi.me')
+      // The extension opens the welcome page on install; the policy must say so.
+      expect(html).toMatch(/welcome page|page d’accueil|صفحة الترحيب/)
     },
   )
 })
