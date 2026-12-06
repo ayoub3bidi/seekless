@@ -25,8 +25,7 @@ export function showHint(shortcut: string) {
   }
   const text = document.createElement('span')
   text.textContent = shortcut ? `Seeking locked · ${shortcut}` : 'Seeking locked'
-  hint.innerHTML = HINT_GLYPH
-  hint.append(text)
+  hint.replaceChildren(HINT_GLYPH(), text)
 
   hint.classList.add('seekless-on')
   clearTimeout(timer)

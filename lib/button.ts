@@ -1,11 +1,14 @@
 import { q } from './selectors'
 
-/** The bracketed-knob glyph without its tile, drawn in currentColor. */
-const glyph = (viewBox: string, size: string) =>
-  `<svg viewBox="${viewBox}" width="${size}" height="${size}" fill="none" aria-hidden="true">` +
-  '<path d="M22 32h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
-  '<circle cx="32" cy="32" r="6.5" fill="currentColor"/>' +
-  '<path d="M23 21h-3v22h3M41 21h3v22h-3" stroke="currentColor" stroke-width="3.5"/></svg>'
+/** The bracketed-knob glyph without its tile, drawn in currentColor. Parsed, not innerHTML: AMO flags it. */
+const glyph = (viewBox: string, size: string) => () =>
+  new DOMParser().parseFromString(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${size}" height="${size}" fill="none" aria-hidden="true">` +
+      '<path d="M22 32h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="32" cy="32" r="6.5" fill="currentColor"/>' +
+      '<path d="M23 21h-3v22h3M41 21h3v22h-3" stroke="currentColor" stroke-width="3.5"/></svg>',
+    'image/svg+xml',
+  ).documentElement
 
 /** Tight crop for the hint pill. */
 export const HINT_GLYPH = glyph('14 15 36 34', '100%')
@@ -22,7 +25,7 @@ export function ensureButton(onToggle: () => void): boolean {
   const button = document.createElement('button')
   button.id = ID
   button.className = 'ytp-button'
-  button.innerHTML = BUTTON_GLYPH
+  button.append(BUTTON_GLYPH())
   button.addEventListener('click', (e) => {
     e.stopPropagation() // the player would take it as play/pause
     onToggle()
