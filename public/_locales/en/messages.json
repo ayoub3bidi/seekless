@@ -1,0 +1,34 @@
+{
+  "extDescription": {
+    "message": "Lock YouTube's seek bar and seek keys so you never lose your place. Play, pause and volume keep working.",
+    "description": "Store and manifest description. At most 132 characters (Chrome Web Store limit)."
+  },
+  "commandToggle": {
+    "message": "Lock or unlock seeking",
+    "description": "Description of the keyboard shortcut, shown on the browser's shortcuts page."
+  },
+  "lockSeeking": {
+    "message": "Lock seeking",
+    "description": "Label and tooltip of the lock button while seeking is unlocked."
+  },
+  "unlockSeeking": {
+    "message": "Unlock seeking",
+    "description": "Label and tooltip of the lock button while seeking is locked."
+  },
+  "seekingLocked": {
+    "message": "Seeking locked",
+    "description": "Pill shown in the player when a seek is blocked. Followed by \" · <shortcut>\"."
+  },
+  "coachTip": {
+    "message": "New: lock seeking so stray keys and clicks can't move your video.",
+    "description": "One-time tip pointing at the lock button on the first video. Followed by the shortcut keycap."
+  },
+  "coachDismiss": {
+    "message": "Got it",
+    "description": "Button that closes the one-time tip."
+  },
+  "siteLang": {
+    "message": "en",
+    "description": "Language code of the website page to open after install: en, fr or ar. Not shown to users."
+  }
+}

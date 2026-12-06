@@ -4,14 +4,15 @@ export default defineConfig({
   manifestVersion: 3,
   manifest: ({ browser }) => ({
     name: 'SeekLess',
-    description:
-      "Lock YouTube's seek bar and seek keys so you never lose your place. Play, pause and volume keep working.",
+    // Strings live in public/_locales; WXT types getMessage() from the default locale's keys.
+    default_locale: 'en',
+    description: '__MSG_extDescription__',
     permissions: ['storage'],
     icons: { 16: 'icon/16.png', 32: 'icon/32.png', 48: 'icon/48.png', 128: 'icon/128.png' },
     commands: {
       'toggle-lock': {
         suggested_key: { default: 'Alt+Shift+L' },
-        description: 'Lock or unlock seeking',
+        description: '__MSG_commandToggle__',
       },
     },
     ...(browser === 'firefox' && {

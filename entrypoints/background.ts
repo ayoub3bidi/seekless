@@ -15,7 +15,7 @@ export default defineBackground(() => {
     void saveShortcut()
     // Once, on a fresh install: show where the lock button lives.
     if (reason === 'install')
-      void browser.tabs.create({ url: welcomeUrl(browser.i18n.getUILanguage()) })
+      void browser.tabs.create({ url: welcomeUrl(browser.i18n.getMessage('siteLang')) })
   })
   browser.runtime.onStartup.addListener(saveShortcut)
 })

@@ -1,0 +1,26 @@
+{
+  "extDescription": {
+    "message": "Verrouille la barre de progression et les touches de YouTube pour ne plus perdre le fil. Lecture, pause et volume restent actifs."
+  },
+  "commandToggle": {
+    "message": "Verrouiller ou déverrouiller la navigation"
+  },
+  "lockSeeking": {
+    "message": "Verrouiller la navigation"
+  },
+  "unlockSeeking": {
+    "message": "Déverrouiller la navigation"
+  },
+  "seekingLocked": {
+    "message": "Navigation verrouillée"
+  },
+  "coachTip": {
+    "message": "Nouveau : verrouillez la navigation pour que les touches et clics égarés ne déplacent plus votre vidéo."
+  },
+  "coachDismiss": {
+    "message": "Compris"
+  },
+  "siteLang": {
+    "message": "fr"
+  }
+}

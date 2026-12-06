@@ -21,16 +21,18 @@ export function showCoach(shortcut: string, onDismiss: () => void) {
   const coach = document.createElement('div')
   coach.id = ID
   coach.setAttribute('role', 'note')
+  coach.dir = browser.i18n.getMessage('@@bidi_dir')
   const text = document.createElement('span')
-  text.textContent = 'New: lock seeking so stray keys and clicks can’t move your video. '
+  text.textContent = `${browser.i18n.getMessage('coachTip')} `
   if (shortcut) {
     const kbd = document.createElement('kbd')
+    kbd.dir = 'ltr' // a shortcut reads left to right even inside Arabic text
     kbd.textContent = shortcut
     text.append(kbd)
   }
   const ok = document.createElement('button')
   ok.type = 'button'
-  ok.textContent = 'Got it'
+  ok.textContent = browser.i18n.getMessage('coachDismiss')
   ok.addEventListener('click', onDismiss)
   coach.append(HINT_GLYPH(), text, ok)
   for (const type of SWALLOW) coach.addEventListener(type, (e) => e.stopPropagation())

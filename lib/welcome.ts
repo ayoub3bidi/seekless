@@ -1,9 +1,11 @@
 /** Languages the site's welcome page exists in, besides English. */
 const SITE_LANGS = ['fr', 'ar']
 
-/** The site's welcome page in the browser's UI language (`fr-FR`, `ar`…), else English. Pure, so it's unit-tested. */
-export function welcomeUrl(uiLanguage: string) {
-  const [lang = ''] = uiLanguage.split('-')
-  const prefix = SITE_LANGS.includes(lang) ? `${lang}/` : ''
+/**
+ * The site's welcome page in `siteLang`, the `siteLang` message of the locale the extension runs
+ * in, so the page always matches the extension's own language. Else English. Pure, so it's unit-tested.
+ */
+export function welcomeUrl(siteLang: string) {
+  const prefix = SITE_LANGS.includes(siteLang) ? `${siteLang}/` : ''
   return `https://seekless.ayoub3bidi.me/${prefix}welcome`
 }

@@ -1,0 +1,26 @@
+{
+  "extDescription": {
+    "message": "تقفل شريط التقدّم ومفاتيح التنقّل في يوتيوب حتى لا تفقد موضعك. التشغيل والإيقاف والصوت تبقى تعمل."
+  },
+  "commandToggle": {
+    "message": "قفل التنقّل أو إلغاء قفله"
+  },
+  "lockSeeking": {
+    "message": "اقفل التنقّل"
+  },
+  "unlockSeeking": {
+    "message": "ألغِ قفل التنقّل"
+  },
+  "seekingLocked": {
+    "message": "التنقّل مقفل"
+  },
+  "coachTip": {
+    "message": "جديد: اقفل التنقّل حتى لا تحرّك المفاتيح والنقرات العابرة الفيديو من مكانه."
+  },
+  "coachDismiss": {
+    "message": "فهمت"
+  },
+  "siteLang": {
+    "message": "ar"
+  }
+}

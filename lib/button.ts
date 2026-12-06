@@ -37,7 +37,7 @@ export function ensureButton(onToggle: () => void): boolean {
 export function updateButton(locked: boolean, shortcut: string) {
   const button = document.getElementById(BUTTON_ID)
   if (!button) return
-  const label = locked ? 'Unlock seeking' : 'Lock seeking'
+  const label = browser.i18n.getMessage(locked ? 'unlockSeeking' : 'lockSeeking')
   button.setAttribute('aria-pressed', String(locked))
   button.setAttribute('aria-label', label)
   button.title = shortcut ? `${label} (${shortcut})` : label

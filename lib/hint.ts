@@ -21,10 +21,12 @@ export function showHint(shortcut: string) {
     hint.id = 'seekless-hint'
     hint.setAttribute('role', 'status')
     hint.setAttribute('aria-live', 'polite')
+    hint.dir = browser.i18n.getMessage('@@bidi_dir')
     player.append(hint)
   }
   const text = document.createElement('span')
-  text.textContent = shortcut ? `Seeking locked · ${shortcut}` : 'Seeking locked'
+  const label = browser.i18n.getMessage('seekingLocked')
+  text.textContent = shortcut ? `${label} · ${shortcut}` : label
   hint.replaceChildren(HINT_GLYPH(), text)
 
   hint.classList.add('seekless-on')
