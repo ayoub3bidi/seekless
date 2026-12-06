@@ -60,6 +60,14 @@ describe.each(pages)('$file', ({ file, lang, dir, url }) => {
     }
   })
 
+  it('gives the language menu a name that contains its visible text', () => {
+    const [, label, inner] =
+      html.match(/<summary aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/summary>/) ?? []
+    const visible = inner?.replace(/<[^>]+>/g, '').trim()
+    expect(visible).toBeTruthy()
+    expect(label).toContain(visible)
+  })
+
   it('has no unfilled placeholders', () => {
     expect(html).not.toMatch(/\[(DATE|YOUR EMAIL)\]/)
   })

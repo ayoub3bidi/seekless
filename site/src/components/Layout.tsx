@@ -13,7 +13,7 @@ function LangSwitch({ lang, page }: { lang: Lang; page: Page }) {
   return (
     <details data-menu className="relative">
       <summary
-        aria-label={messages[lang].langLabel}
+        aria-label={`${messages[lang].langLabel}: ${LANG_NAMES[lang]}`}
         className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-[10px] px-2.5 text-[13px] font-semibold text-on-dark hover:bg-graphite hover:text-white [&::-webkit-details-marker]:hidden"
       >
         <Stroke d={PATHS.globe} size={18} width={1.8} />
