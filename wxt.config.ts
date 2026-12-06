@@ -25,5 +25,5 @@ export default defineConfig({
       },
     }),
   }),
-  zip: { excludeSources: ['site/**', '*.html'] },
+  zip: { excludeSources: ['site/**', 'store/**', '*.html'] },
 })
