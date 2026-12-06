@@ -11,6 +11,8 @@ const SEEK_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'Home', 'End', ',', '.'])
 export function classifyKey(e: Key, target: EventTarget | Target | null): 'block' | 'allow' {
   const t = target as Target | null
   if (e.altKey || e.metaKey) return 'allow' // Alt+← is browser Back
+  // Ctrl+←/→ jumps chapters; every other Ctrl combo is a browser shortcut (Ctrl+L, Ctrl+1…).
+  if (e.ctrlKey && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return 'allow'
   if (t && (EDITABLE.has(t.tagName ?? '') || t.isContentEditable)) return 'allow'
   if (t?.closest?.(SELECTORS.volumePanel)) return 'allow'
 

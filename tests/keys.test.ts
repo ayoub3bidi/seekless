@@ -68,6 +68,16 @@ describe('allows everything else', () => {
   })
 
   it.each([
+    ['l', 'KeyL'],
+    ['j', 'KeyJ'],
+    ['1', 'Digit1'],
+    ['Home', 'Home'],
+    ['End', 'End'],
+  ])('Ctrl+%s (browser shortcuts)', (k, code) =>
+    expect(classifyKey(key(k, code, { ctrlKey: true }), page)).toBe('allow'),
+  )
+
+  it.each([
     ['input', { tagName: 'INPUT' }],
     ['textarea', { tagName: 'TEXTAREA' }],
     ['contenteditable', { tagName: 'DIV', isContentEditable: true }],
