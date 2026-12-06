@@ -21,7 +21,20 @@ SeekLess collects nothing. It stores whether the lock is on, in your own browser
 | Path | What's in it |
 | --- | --- |
 | `site/` | The website: a landing page and a privacy policy. It's built with React and Tailwind, prerendered to static HTML, and deployed to Cloudflare. |
-| _root_ | The extension (WXT, TypeScript). Coming next. |
+| _root_ | The extension (WXT, TypeScript). Not released yet. |
+
+### Run the extension locally
+
+You need Node 24 and pnpm 10.
+
+```sh
+pnpm install
+pnpm dev       # opens Chrome with the extension loaded
+pnpm check     # lint, typecheck, test, build
+pnpm icons     # regenerate public/icon/ after changing scripts/icons.ts
+```
+
+To try a build unpacked: `pnpm build`, then load `.output/chrome-mv3` from `chrome://extensions` with Developer mode on.
 
 ### Run the website locally
 
