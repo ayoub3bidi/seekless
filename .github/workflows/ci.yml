@@ -53,6 +53,5 @@ jobs:
       - name: Build for Chrome
         run: pnpm build
 
-      # Firefox ships in v0.2.
-      # - name: Build for Firefox
-      #   run: pnpm build:firefox
+      - name: Build for Firefox
+        run: pnpm build:firefox

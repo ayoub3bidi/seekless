@@ -37,14 +37,13 @@ jobs:
       - name: Build Chrome zip
         run: pnpm zip
 
-      # Firefox ships in v0.2.
-      # - name: Build Firefox and sources zips
-      #   run: pnpm zip:firefox
+      - name: Build Firefox and sources zips
+        run: pnpm zip:firefox
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
         with:
-          files: .output/*-chrome.zip
+          files: .output/*.zip
           fail_on_unmatched_files: true
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}

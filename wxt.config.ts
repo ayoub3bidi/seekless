@@ -2,7 +2,7 @@ import { defineConfig } from 'wxt'
 
 export default defineConfig({
   manifestVersion: 3,
-  manifest: {
+  manifest: ({ browser }) => ({
     name: 'SeekLess',
     description:
       "Lock YouTube's seek bar and seek keys so you never lose your place. Play, pause and volume keep working.",
@@ -14,6 +14,15 @@ export default defineConfig({
         description: 'Lock or unlock seeking',
       },
     },
-  },
+    ...(browser === 'firefox' && {
+      browser_specific_settings: {
+        gecko: {
+          id: 'seekless@ayoub3bidi.me',
+          strict_min_version: '140.0',
+          data_collection_permissions: { required: ['none'] },
+        },
+      },
+    }),
+  }),
   zip: { excludeSources: ['site/**', '*.html'] },
 })
