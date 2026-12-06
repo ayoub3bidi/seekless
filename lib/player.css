@@ -1,0 +1,57 @@
+/* Injected on youtube.com. Selector names mirror lib/selectors.ts. Amber: #F2A93B. */
+
+#seekless-btn {
+  color: #fff;
+}
+html[data-seekless-locked] #seekless-btn {
+  color: #f2a93b;
+}
+
+html[data-seekless-locked] .ytp-play-progress,
+html[data-seekless-locked] .ytp-scrubber-button {
+  /* biome-ignore lint/complexity/noImportantStyles: YouTube's own player styles must lose. */
+  background: #f2a93b !important;
+}
+html[data-seekless-locked] .ytp-progress-bar-container,
+html[data-seekless-locked] .ytp-progress-bar-container * {
+  /* biome-ignore lint/complexity/noImportantStyles: YouTube's own player styles must lose. */
+  cursor: not-allowed !important;
+}
+
+#seekless-hint {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(242 169 59 / 0.7);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font:
+    400 13px / 1.4 Roboto,
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+#seekless-hint.seekless-on {
+  opacity: 1;
+}
+#seekless-hint svg {
+  width: 14px;
+  height: 14px;
+  color: #f2a93b;
+}
+@media (prefers-reduced-motion: reduce) {
+  #seekless-hint {
+    transition: none;
+  }
+}
