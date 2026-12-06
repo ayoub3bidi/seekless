@@ -1,7 +1,14 @@
 /* Injected on youtube.com. Selector names mirror lib/selectors.ts. Amber: #F2A93B. */
 
 #seekless-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #fff;
+}
+/* YouTube pads control svgs; centre ours with flex instead, in old and new players alike. */
+#seekless-btn svg {
+  padding: 0;
 }
 html[data-seekless-locked] #seekless-btn {
   color: #f2a93b;

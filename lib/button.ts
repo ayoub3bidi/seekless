@@ -1,16 +1,16 @@
 import { q } from './selectors'
 
 /** The bracketed-knob glyph without its tile, drawn in currentColor. */
-const glyph = (viewBox: string) =>
-  `<svg viewBox="${viewBox}" width="100%" height="100%" fill="none" aria-hidden="true">` +
+const glyph = (viewBox: string, size: string) =>
+  `<svg viewBox="${viewBox}" width="${size}" height="${size}" fill="none" aria-hidden="true">` +
   '<path d="M22 32h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
   '<circle cx="32" cy="32" r="6.5" fill="currentColor"/>' +
   '<path d="M23 21h-3v22h3M41 21h3v22h-3" stroke="currentColor" stroke-width="3.5"/></svg>'
 
 /** Tight crop for the hint pill. */
-export const HINT_GLYPH = glyph('14 15 36 34')
-/** Padded like YouTube's own control icons. */
-const BUTTON_GLYPH = glyph('6 6 52 52')
+export const HINT_GLYPH = glyph('14 15 36 34', '100%')
+/** 24 px like YouTube's own control icons: its player CSS pads every control svg around that size. */
+const BUTTON_GLYPH = glyph('15 15 34 34', '24')
 
 const ID = 'seekless-btn'
 
