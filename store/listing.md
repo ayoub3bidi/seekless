@@ -141,9 +141,9 @@ Locks seeking in the YouTube player so accidental keys or clicks can't change yo
 
 Permission justifications:
 
-| Field | Text |
-| --- | --- |
-| `storage` | `Stores three values on the user's device: whether seeking is locked, the label of the lock's keyboard shortcut (shown in the button's tooltip), and whether the one-time tip pointing at the lock button has been seen. Nothing is synced or sent anywhere.` |
+| Field                                                       | Text                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `storage`                                                   | `Stores three values on the user's device: whether seeking is locked, the label of the lock's keyboard shortcut (shown in the button's tooltip), and whether the one-time tip pointing at the lock button has been seen. Nothing is synced or sent anywhere.`                                                                                                                                             |
 | Host permission (content script on `*://www.youtube.com/*`) | `The extension has to run in YouTube's player to do its single purpose: it checks key presses and clicks to block the ones that would move the video, and puts the playback position back if something else moves it while seeking is locked. It runs on www.youtube.com only, from document start, because YouTube is a single-page app and going from the home page to a video never reloads the page.` |
 
 Remote code: **No, I am not using remote code.**
