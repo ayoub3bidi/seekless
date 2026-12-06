@@ -41,6 +41,7 @@ export function Landing({ lang }: { lang: Lang }) {
     <>
       <div className="relative isolate overflow-hidden border-b border-hero-line bg-hero text-white">
         <div aria-hidden="true" className="hero-pattern" />
+        <div aria-hidden="true" className="hero-light" />
         <div className="mx-auto max-w-[1120px] px-6">
           <Header lang={lang} page="home" />
           <section className="flex flex-wrap items-center gap-14 pt-14 pb-20 sm:pt-18 sm:pb-22">

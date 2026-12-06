@@ -14,6 +14,7 @@ export function Welcome({ lang }: { lang: Lang }) {
     <>
       <div className="relative isolate overflow-hidden border-b border-hero-line bg-hero text-white">
         <div aria-hidden="true" className="hero-pattern" />
+        <div aria-hidden="true" className="hero-light" />
         <div className="mx-auto max-w-[1120px] px-6">
           <Header lang={lang} page="welcome" />
           <section className="mx-auto flex max-w-[760px] flex-col items-center gap-6 pt-12 pb-18 text-center sm:pt-16">
