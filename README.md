@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" width="720" alt="With SeekLess locked, arrow keys, number keys and clicks on the progress bar leave the video where it was, while Space still pauses it">
+  <img src="store/demo.gif" width="720" alt="With SeekLess locked, arrow keys, number keys and clicks on the progress bar leave the video where it was, while Space still pauses it">
 </p>
 
 ## Install
