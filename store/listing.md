@@ -167,6 +167,8 @@ Privacy policy URL: see Shared.
 - Description: the English and French descriptions above, using the "Localize for" menu on
   Edit Product Page. AMO has no Arabic listing locale, so there's no Arabic description there;
   the add-on itself is still fully in Arabic.
+- Compatibility: Firefox only. Leave Firefox for Android unchecked: the content script matches
+  `www.youtube.com`, not `m.youtube.com`, so it does nothing there.
 - Categories: Photos, Music & Videos
 - Tags: youtube (from AMO's fixed list).
 - Homepage: `https://seekless.ayoub3bidi.me` (Additional Details). Contributions URL:

@@ -22,6 +22,8 @@ export default defineConfig({
           strict_min_version: '140.0',
           data_collection_permissions: { required: ['none'] },
         },
+        // Android got data_collection_permissions in 142; desktop keeps 140 for the ESR.
+        gecko_android: { strict_min_version: '142.0' },
       },
     }),
   }),
