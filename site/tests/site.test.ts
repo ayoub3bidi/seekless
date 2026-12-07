@@ -20,6 +20,8 @@ const pages = [
 
 // Links visitors can follow. Nothing on these pages may be *loaded* from another origin.
 const ALLOWED_LINKS = [
+  'https://chromewebstore.google.com/detail/seekless/',
+  'https://addons.mozilla.org/firefox/addon/seekless/',
   'https://github.com/ayoub3bidi',
   'https://github.com/sponsors/ayoub3bidi',
   'https://www.cloudflare.com/privacypolicy/',
