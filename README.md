@@ -98,6 +98,10 @@ pnpm test      # checks the built pages (run `pnpm build` first)
 
 Pushes to `main` that touch `site/` deploy the site automatically once lint, build and tests pass.
 
+## Contributing
+
+Bug reports, YouTube breakages and translation fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started, [SUPPORT.md](SUPPORT.md) for help, and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+
 ## License
 
 [MIT](LICENSE) © 2026 Ayoub Abidi. Not affiliated with YouTube or Google. This is a side project, maintained on a best-effort basis: issues and fixes are welcome, but replies may take a while.

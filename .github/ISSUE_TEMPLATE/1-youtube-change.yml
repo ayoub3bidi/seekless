@@ -1,0 +1,50 @@
+name: YouTube broke SeekLess
+description: The lock button is missing, or a seek gets through while locked.
+title: "[YouTube] "
+labels: [youtube-change]
+body:
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: What happened
+      options:
+        - The lock button is missing from the player
+        - A seek got through while locked
+        - Something that should work (play, pause, volume…) is blocked
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: What moved the video, or what got blocked
+      description: A key, a click on the progress bar, a timestamp link, chapters, media keys…
+      placeholder: Clicking a timestamp in the description
+    validations:
+      required: true
+  - type: dropdown
+    id: video-type
+    attributes:
+      label: Kind of video
+      options:
+        - Normal video
+        - Live stream or premiere
+        - During an ad
+        - Playlist
+        - Miniplayer
+        - Theater or fullscreen mode
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Browser, browser version and SeekLess version
+      description: SeekLess's version is on chrome://extensions or about:addons.
+      placeholder: Chrome 158, SeekLess 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console lines starting with [seekless]
+      description: Optional, but it often pinpoints the fix. Open the developer tools (F12), go to Console, turn on the Verbose level and copy any line starting with "[seekless] selector missing".
+      render: text
