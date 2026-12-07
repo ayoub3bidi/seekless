@@ -14,9 +14,9 @@ export const SPONSOR_URL = 'https://github.com/sponsors/ayoub3bidi'
 export const AUTHOR_URL = 'https://github.com/ayoub3bidi'
 export const CONTACT_EMAIL = 'contact@ayoub3bidi.me'
 export const SHORTCUT = 'Alt+Shift+L'
-// shortcut: store listings don't exist yet, so both buttons go to the repo. Swap at launch.
-export const CHROME_URL = REPO_URL
-export const FIREFOX_URL = REPO_URL
+export const CHROME_URL =
+  'https://chromewebstore.google.com/detail/seekless/jgjheoeegpiafodjjaoadammllkhkcdg'
+export const FIREFOX_URL = 'https://addons.mozilla.org/firefox/addon/seekless/'
 
 export function dir(lang: Lang) {
   return lang === 'ar' ? 'rtl' : 'ltr'

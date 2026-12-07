@@ -14,8 +14,8 @@
 
 ## Install
 
-- **Chrome:** Chrome Web Store listing coming soon.
-- **Firefox:** addons.mozilla.org listing coming soon.
+- **Chrome:** [Chrome Web Store](https://chromewebstore.google.com/detail/seekless/jgjheoeegpiafodjjaoadammllkhkcdg)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/seekless/)
 - **From a release:** download the zip for your browser from [Releases](https://github.com/ayoub3bidi/seekless/releases). In Chrome, unzip it, open `chrome://extensions`, turn on Developer mode and choose **Load unpacked**.
 
 ## How to use
