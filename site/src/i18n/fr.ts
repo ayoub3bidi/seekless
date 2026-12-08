@@ -82,6 +82,12 @@ const fr: Messages = {
   ossBody: `Sous licence MIT. Lisez le code, ouvrez un ticket ou proposez un correctif. YouTube modifie son lecteur de temps en temps${nb}; vos signalements aident à garder le verrou fonctionnel.`,
   ossCode: 'Voir sur GitHub',
   ossSponsor: 'Soutenir',
+  sister: {
+    kicker: 'Du même auteur',
+    title: 'Awqat',
+    body: 'La prochaine prière, d’un coup d’œil. Awqat affiche un compte à rebours jusqu’à la prochaine prière dans la barre d’outils de votre navigateur.',
+    cta: 'En savoir plus',
+  },
   footMade: 'Créé par',
   footCopy: '© 2026 SeekLess · Non affilié à YouTube ni à Google',
   welcome: {

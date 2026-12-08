@@ -2,7 +2,7 @@ import { BRANDS, Brand, PATHS, Stroke } from '../components/icons'
 import { Footer, Header } from '../components/Layout'
 import { PlayerDemo } from '../components/PlayerDemo'
 import { Kbd, Steps } from '../components/Steps'
-import { CHROME_URL, FIREFOX_URL, href, messages, REPO_URL, SPONSOR_URL } from '../i18n'
+import { CHROME_URL, FIREFOX_URL, href, messages, REPO_URL, SISTER_URL, SPONSOR_URL } from '../i18n'
 import type { KeyItem, Lang } from '../i18n/types'
 
 const outlineBtn =
@@ -144,6 +144,30 @@ export function Landing({ lang }: { lang: Lang }) {
               {t.ossSponsor}
             </a>
           </div>
+        </section>
+
+        <section className="mx-auto max-w-[1120px] px-6 pb-22">
+          <a
+            href={`${SISTER_URL}${lang === 'en' ? '/' : `/${lang}/`}`}
+            className="group flex flex-wrap items-center gap-5 rounded-2xl border border-line bg-surface p-6 sm:p-8"
+          >
+            <img src="/awqat.svg" alt="" width={56} height={56} className="size-14 flex-none" />
+            <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
+              <span
+                className={`text-[13px] font-semibold text-muted ${ar ? '' : 'tracking-[0.08em] uppercase'}`}
+              >
+                {t.sister.kicker}
+              </span>
+              <h2 className="font-display text-2xl font-semibold">{t.sister.title}</h2>
+              <p className="text-[15px] leading-[1.6] text-muted">{t.sister.body}</p>
+            </div>
+            <span className={`${outlineBtn} h-12 px-5 text-[15px] group-hover:bg-bg`}>
+              {t.sister.cta}
+              <span aria-hidden="true" className="rtl:-scale-x-100">
+                →
+              </span>
+            </span>
+          </a>
         </section>
       </main>
       <Footer lang={lang} page="home" />

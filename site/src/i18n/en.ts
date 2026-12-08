@@ -84,6 +84,12 @@ const en: Messages = {
     'MIT licensed. Read the code, open an issue, or send a fix. YouTube changes its player from time to time; reports help keep the lock working.',
   ossCode: 'View on GitHub',
   ossSponsor: 'Sponsor',
+  sister: {
+    kicker: 'Also by me',
+    title: 'Awqat',
+    body: 'The next prayer, one glance away. Awqat puts a countdown to the next prayer in your browser toolbar.',
+    cta: 'Learn more',
+  },
   footMade: 'Made by',
   footCopy: '© 2026 SeekLess · Not affiliated with YouTube or Google',
   welcome: {

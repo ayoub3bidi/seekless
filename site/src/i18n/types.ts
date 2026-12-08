@@ -47,6 +47,8 @@ export type Messages = {
   ossBody: string
   ossCode: string
   ossSponsor: string
+  /** Banner promoting the sister extension. */
+  sister: { kicker: string; title: string; body: string; cta: string }
   footMade: string
   footCopy: string
   /** The page the extension opens once, right after it's installed. */
