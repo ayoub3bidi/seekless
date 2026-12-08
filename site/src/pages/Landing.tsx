@@ -154,7 +154,7 @@ export function Landing({ lang }: { lang: Lang }) {
               loading="lazy"
               className="aspect-video w-full object-cover"
             />
-            <span className="absolute end-5 top-5 flex size-16 sm:size-18 items-center justify-center rounded-full bg-amber text-ink-tile transition group-hover:scale-110">
+            <span className="absolute inset-0 m-auto flex size-18 items-center justify-center rounded-full bg-amber text-ink-tile transition group-hover:scale-110">
               <svg
                 viewBox="0 0 24 24"
                 className="ms-1 size-8"
