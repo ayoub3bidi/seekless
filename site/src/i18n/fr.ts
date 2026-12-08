@@ -78,6 +78,8 @@ const fr: Messages = {
   privTitle: 'Rien ne quitte votre navigateur',
   privBody: `SeekLess demande une seule permission, storage, pour se souvenir si le verrou est activé. Il ne fonctionne que sur youtube.com. Pas de serveur, pas de statistiques, pas de compte.`,
   privLink: 'Lire la politique de confidentialité',
+  videoTitle: 'SeekLess en action',
+  videoLabel: 'Regarder la vidéo de SeekLess sur YouTube',
   ossTitle: 'Gratuit et open source',
   ossBody: `Sous licence MIT. Lisez le code, ouvrez un ticket ou proposez un correctif. YouTube modifie son lecteur de temps en temps${nb}; vos signalements aident à garder le verrou fonctionnel.`,
   ossCode: 'Voir sur GitHub',

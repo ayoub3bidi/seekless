@@ -79,6 +79,8 @@ const en: Messages = {
   privBody:
     'SeekLess asks for one permission, storage, to remember whether the lock is on. It runs only on youtube.com. No servers, no analytics, no account.',
   privLink: 'Read the privacy policy',
+  videoTitle: 'See it in action',
+  videoLabel: 'Watch the SeekLess video on YouTube',
   ossTitle: 'Free and open source',
   ossBody:
     'MIT licensed. Read the code, open an issue, or send a fix. YouTube changes its player from time to time; reports help keep the lock working.',

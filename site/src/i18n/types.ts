@@ -43,6 +43,9 @@ export type Messages = {
   privTitle: string
   privBody: string
   privLink: string
+  videoTitle: string
+  /** Screen-reader name of the thumbnail link to the YouTube video. */
+  videoLabel: string
   ossTitle: string
   ossBody: string
   ossCode: string

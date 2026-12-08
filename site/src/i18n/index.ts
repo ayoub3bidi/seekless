@@ -18,6 +18,7 @@ export const SHORTCUT = 'Alt+Shift+L'
 export const CHROME_URL =
   'https://chromewebstore.google.com/detail/seekless/jgjheoeegpiafodjjaoadammllkhkcdg'
 export const FIREFOX_URL = 'https://addons.mozilla.org/firefox/addon/seekless/'
+export const VIDEO_URL = 'https://www.youtube.com/watch?v=nhXD1wsYX7A'
 
 export function dir(lang: Lang) {
   return lang === 'ar' ? 'rtl' : 'ltr'
